@@ -1,0 +1,2053 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes"
+    />
+    <meta
+      name="description"
+      content="RE/MAX Seu Imóvel - Encontre o imóvel perfeito em Eusébio. Casas, apartamentos e loteamentos com a melhor infraestrutura."
+    />
+    <title>RE/MAX - Viva o Melhor de Eusébio | Imóveis de Qualidade</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Open Sans", sans-serif;
+        overflow-x: hidden;
+        width: 100%;
+        position: relative;
+      }
+
+      section,
+      header,
+      footer {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: visible;
+      }
+
+      /* Header Styles */
+      .header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      .header-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 18px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo img {
+        height: 42px;
+        width: auto;
+        display: block;
+      }
+
+      .nav {
+        display: flex;
+        gap: 30px;
+        align-items: center;
+      }
+
+      .nav a {
+        text-decoration: none;
+        color: #f2eeee;
+        font-weight: 600;
+        font-size: 15px;
+        transition: color 0.3s ease;
+        position: relative;
+      }
+
+      .nav a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -4px;
+        width: 0;
+        height: 2px;
+        background: #ffffff;
+        transition: width 0.25s ease;
+      }
+
+      .nav a:hover::after {
+        width: 100%;
+      }
+
+      .btn-contact-header {
+        background: #e31e24;
+        color: white;
+        padding: 14px 32px;
+        border: none;
+        border-radius: 30px;
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(227, 30, 36, 0.3);
+      }
+
+      .btn-contact-header:hover {
+        background: #c41920;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(227, 30, 36, 0.4);
+      }
+
+      .menu-toggle {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 32px;
+        height: 32px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+      }
+
+      .menu-toggle span {
+        height: 3px;
+        width: 100%;
+        background: #ffffff;
+        border-radius: 999px;
+        transition: transform 0.25s ease, opacity 0.25s ease;
+      }
+
+      .menu-toggle.active span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+      }
+      .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+      }
+      .menu-toggle.active span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+      }
+
+      @media (max-width: 900px) {
+        .nav {
+          display: none;
+          flex-direction: column;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          background: rgba(0, 31, 84, 0.95);
+          padding: 20px;
+          gap: 15px;
+        }
+
+        .nav.active {
+          display: flex;
+        }
+
+        .menu-toggle {
+          display: flex;
+        }
+
+        .header-content {
+          padding: 14px 20px;
+        }
+
+        .logo img {
+          height: 34px;
+        }
+      }
+
+      /* Hero Section */
+      .hero {
+        position: relative;
+        height: 100vh;
+        min-height: 700px;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      .hero-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+      }
+
+      .hero-background img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 3;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 40px;
+        color: white;
+      }
+
+      .hero-title {
+        font-family: "Montserrat", sans-serif;
+        font-size: 68px;
+        font-weight: 900;
+        line-height: 1.1;
+        margin-bottom: 20px;
+        animation: fadeInUp 0.8s ease-out;
+      }
+
+      .hero-title .highlight {
+        color: #fff;
+        display: inline;
+        font-weight: 900;
+      }
+
+      .hero-subtitle {
+        font-size: 26px;
+        font-weight: 400;
+        margin-bottom: 25px;
+        line-height: 1.4;
+        max-width: 650px;
+        animation: fadeInUp 1s ease-out;
+      }
+
+      .hero-description {
+        font-size: 17px;
+        line-height: 1.6;
+        max-width: 600px;
+        margin-bottom: 35px;
+        opacity: 0.95;
+        font-weight: 400;
+        animation: fadeInUp 1.2s ease-out;
+      }
+
+      .btn-hero {
+        background: white;
+        color: #e31e24;
+        padding: 16px 40px;
+        border: none;
+        border-radius: 30px;
+        font-weight: 700;
+        font-size: 15px;
+        cursor: pointer;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        animation: fadeInUp 1.4s ease-out;
+      }
+
+      .btn-hero:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Floating Badge */
+      .floating-badge {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 4;
+        background: #003da5;
+        color: #fff;
+        padding: 14px 20px 20px;
+        border-radius: 0;
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.35);
+        cursor: pointer;
+      }
+
+      .floating-badge::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 0;
+        width: 82%;
+        height: 4px;
+        background: #001437;
+        border-radius: 2px;
+      }
+
+      .badge-content {
+        max-width: 900px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+
+      .badge-text {
+        font-size: 18px;
+        line-height: 1.4;
+        font-weight: 500;
+      }
+
+      .badge-text strong {
+        font-weight: 800;
+      }
+
+      .badge-icon {
+        position: absolute;
+        right: 32px;
+        bottom: -26px;
+        width: 56px;
+        height: 56px;
+        background: #25d366;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Properties Catalog Section */
+      .properties-catalog {
+        background: #f5f5f5;
+        padding: 80px 20px;
+      }
+
+      .catalog-container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .catalog-header {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+
+      .catalog-subtitle {
+        font-size: 16px;
+        color: #666;
+        max-width: 800px;
+        margin: 0 auto;
+        line-height: 1.6;
+      }
+
+      .category-section {
+        margin-bottom: 80px;
+      }
+
+      .category-title {
+        font-family: "Montserrat", sans-serif;
+        font-size: 42px;
+        font-weight: 800;
+        color: #003da5;
+        margin-bottom: 15px;
+      }
+
+      .category-description {
+        font-size: 16px;
+        color: #666;
+        margin-bottom: 40px;
+        line-height: 1.6;
+        max-width: 900px;
+      }
+
+      .properties-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+        margin-bottom: 30px;
+        width: 100%;
+      }
+
+      .property-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        width: 100%;
+      }
+
+      .property-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .property-image {
+        position: relative;
+        width: 100%;
+        height: 250px;
+        overflow: hidden;
+        background: linear-gradient(135deg, #003da5 0%, #001f54 100%);
+      }
+
+      .property-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .property-card:hover .property-image img {
+        transform: scale(1.1);
+      }
+
+      .property-badge {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: #e31e24;
+        color: white;
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .property-info {
+        padding: 25px;
+      }
+
+      .property-name {
+        font-family: "Montserrat", sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 15px;
+      }
+
+      .property-details {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+
+      .detail-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 14px;
+        color: #666;
+        font-weight: 600;
+      }
+
+      .detail-item svg {
+        stroke-width: 2;
+      }
+
+      .btn-property {
+        width: 100%;
+        background: #003da5;
+        color: white;
+        padding: 14px 30px;
+        border: none;
+        border-radius: 25px;
+        font-weight: 700;
+        font-size: 14px;
+        cursor: pointer;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+      }
+
+      .btn-property:hover {
+        background: #002a75;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(0, 61, 165, 0.3);
+      }
+
+      .catalog-cta {
+        text-align: center;
+        margin-top: 60px;
+      }
+
+      .btn-cta-red {
+        background: #e31e24;
+        color: white;
+        padding: 18px 60px;
+        border: none;
+        border-radius: 30px;
+        font-weight: 700;
+        font-size: 16px;
+        cursor: pointer;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 25px rgba(227, 30, 36, 0.3);
+      }
+
+      .btn-cta-red:hover {
+        background: #c41920;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 30px rgba(227, 30, 36, 0.4);
+      }
+
+      /* Why Eusébio Section */
+      .why-eusebio {
+        background: #001f54;
+        color: white;
+        padding: 80px 20px;
+      }
+
+      .why-container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .why-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+
+      .why-title {
+        font-family: "Montserrat", sans-serif;
+        font-size: 48px;
+        font-weight: 800;
+        margin-bottom: 40px;
+        line-height: 1.2;
+      }
+
+      .highlight-blue {
+        color: #4a9eff;
+      }
+
+      .why-list {
+        margin-bottom: 40px;
+      }
+
+      .why-item {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 25px;
+        align-items: flex-start;
+      }
+
+      .why-icon {
+        background: #e31e24;
+        color: white;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      .why-text {
+        font-size: 16px;
+        line-height: 1.5;
+      }
+
+      .why-text strong {
+        font-weight: 700;
+      }
+
+      .photo-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+      }
+
+      .photo-item {
+        border-radius: 15px;
+        overflow: hidden;
+        height: 180px;
+        background: linear-gradient(135deg, #003da5 0%, #001f54 100%);
+      }
+
+      .photo-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .photo-item:hover img {
+        transform: scale(1.1);
+      }
+
+      /* Sell or Rent Section */
+      .sell-rent-section {
+        background: white;
+        padding: 80px 20px;
+      }
+
+      .sell-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .sell-title {
+        font-family: "Montserrat", sans-serif;
+        font-size: 42px;
+        font-weight: 800;
+        color: #333;
+        margin-bottom: 20px;
+        line-height: 1.3;
+      }
+
+      .sell-subtitle {
+        font-size: 18px;
+        color: #666;
+        margin-bottom: 60px;
+      }
+
+      .process-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        margin-bottom: 50px;
+      }
+
+      .process-card {
+        background: #001f54;
+        color: white;
+        padding: 35px 25px;
+        border-radius: 15px;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .process-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 31, 84, 0.3);
+      }
+
+      .process-icon {
+        background: #e31e24;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+      }
+
+      .process-title {
+        font-family: "Montserrat", sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        line-height: 1.3;
+      }
+
+      .process-text {
+        font-size: 13px;
+        line-height: 1.5;
+        opacity: 0.9;
+      }
+
+      .sell-cta {
+        margin-top: 40px;
+      }
+
+      /* Differentials Section */
+      .differentials-section {
+        background: #001f54;
+        color: white;
+        padding: 80px 20px;
+      }
+
+      .differentials-container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .differentials-title {
+        font-family: "Montserrat", sans-serif;
+        font-size: 48px;
+        font-weight: 800;
+        margin-bottom: 50px;
+        line-height: 1.2;
+      }
+
+      .highlight-white {
+        color: white;
+      }
+
+      .differentials-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        width: 100%;
+      }
+
+      .differential-card {
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        padding: 40px 30px;
+        border-radius: 15px;
+        text-align: center;
+        transition: all 0.3s ease;
+        min-height: 150px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .differential-card:hover {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: #4a9eff;
+        transform: translateY(-5px);
+      }
+
+      .differential-title {
+        font-family: "Montserrat", sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+
+      /* Footer Section */
+      .footer {
+        background: #4a4a4a;
+        color: white;
+        padding: 60px 20px;
+      }
+
+      .footer-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+
+      .footer-title {
+        font-family: "Montserrat", sans-serif;
+        font-size: 32px;
+        font-weight: 800;
+        margin-bottom: 20px;
+      }
+
+      .footer-text {
+        font-size: 15px;
+        line-height: 1.7;
+        margin-bottom: 15px;
+        opacity: 0.9;
+      }
+
+      .footer-contact {
+        font-size: 15px;
+        line-height: 1.7;
+        margin: 25px 0;
+      }
+
+      .footer-logo {
+        margin: 30px 0;
+        padding: 20px;
+        background: white;
+        border-radius: 10px;
+        display: inline-block;
+      }
+
+      .footer-logo img {
+        max-width: 200px;
+        height: auto;
+        display: block;
+      }
+
+      .footer-logo-text {
+        font-size: 10px;
+        color: #333;
+        text-align: center;
+        margin-top: 8px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+      }
+
+      .footer-social {
+        display: flex;
+        gap: 15px;
+        margin-top: 25px;
+      }
+
+      .social-icon {
+        width: 45px;
+        height: 45px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        text-decoration: none;
+      }
+
+      .social-icon:hover {
+        background: #e31e24;
+        transform: translateY(-3px);
+      }
+
+      .footer-right {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+      }
+
+      .footer-image {
+        width: 100%;
+        max-width: 450px;
+        height: auto;
+        object-fit: contain;
+        border-radius: 15px;
+        background: transparent;
+      }
+
+      /* WhatsApp Floating Button */
+      .whatsapp-floating {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        width: 64px;
+        height: 64px;
+        background-color: #25d366;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+        cursor: pointer;
+        z-index: 999;
+        transition: transform 0.25s ease, box-shadow 0.3s ease;
+        text-decoration: none;
+      }
+
+      .whatsapp-floating:hover {
+        transform: scale(1.1);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      }
+
+      .whatsapp-floating img {
+        width: 36px;
+        height: 36px;
+      }
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        .hero-title {
+          font-size: 48px;
+        }
+
+        .hero-subtitle {
+          font-size: 20px;
+        }
+
+        .category-title {
+          font-size: 32px;
+        }
+
+        .properties-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 20px;
+        }
+
+        .why-content {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+
+        .why-title {
+          font-size: 36px;
+        }
+
+        .footer-container {
+          gap: 40px;
+        }
+
+        .footer-image {
+          max-width: 400px;
+          height: 350px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .hero {
+          min-height: 100vh;
+          height: auto;
+          padding-top: 100px;
+          padding-bottom: 120px;
+        }
+
+        .hero-content {
+          padding: 0 20px;
+        }
+
+        .hero-title {
+          font-size: 36px;
+        }
+
+        .hero-subtitle {
+          font-size: 18px;
+        }
+
+        .hero-description {
+          font-size: 14px;
+        }
+
+        .floating-badge {
+          position: absolute;
+          bottom: 0;
+          padding: 20px;
+        }
+
+        .floating-badge::after {
+          display: none;
+        }
+
+        .badge-content {
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        .badge-text {
+          font-size: 14px;
+        }
+
+        .badge-icon {
+          display: none;
+        }
+
+        .properties-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .category-title {
+          font-size: 28px;
+        }
+
+        .why-title,
+        .sell-title,
+        .differentials-title {
+          font-size: 28px;
+        }
+
+        .photo-grid {
+          gap: 10px;
+        }
+
+        .photo-item {
+          height: 120px;
+        }
+
+        .footer-container {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+
+        .footer-right {
+          justify-content: center;
+        }
+
+        .footer-image {
+          max-width: 350px;
+          height: auto;
+        }
+
+        .footer-social {
+          justify-content: center;
+        }
+
+        .footer-title {
+          font-size: 24px;
+        }
+
+        .whatsapp-floating {
+          width: 54px;
+          height: 54px;
+          bottom: 20px;
+          right: 20px;
+        }
+
+        .whatsapp-floating img {
+          width: 30px;
+          height: 30px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .hero-title {
+          font-size: 28px;
+        }
+
+        .category-title {
+          font-size: 24px;
+        }
+
+        .differentials-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .differential-card {
+          padding: 30px 20px;
+        }
+
+        .differential-title {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <a href="#" class="logo">
+          <img src="logo/logotrarsnpa rente.png" alt="RE/MAX Seu Imóvel" />
+        </a>
+
+        <nav class="nav">
+          <a href="#lancamentos">Lançamentos</a>
+          <a href="#loteamentos">Loteamentos</a>
+          <a href="#casas">Casas</a>
+          <a href="#apartamentos">Apartamentos</a>
+          <a href="#quem-somos">Quem somos</a>
+          <button class="btn-contact-header">ENTRE EM CONTATO</button>
+        </nav>
+
+        <button class="menu-toggle" aria-label="Abrir menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-background">
+        <img src="banner/banner.jpg" alt="Vista aérea da cidade" />
+      </div>
+
+      <div class="hero-content">
+        <h1 class="hero-title">
+          Viva o melhor do <span class="highlight">Eusébio:</span>
+        </h1>
+        <h2 class="hero-subtitle">
+          conforto, exclusividade e<br />qualidade de vida.
+        </h2>
+        <p class="hero-description">
+          Descubra o lugar perfeito para viver com toda a infraestrutura que
+          você merece. Um empreendimento completo, moderno e repleto de áreas de
+          lazer no Coração do Eusébio.
+        </p>
+        <button class="btn-hero">ENTRE EM CONTATO</button>
+      </div>
+
+      <div class="floating-badge">
+        <div class="badge-content">
+          <div class="badge-text">
+            <strong>Viva no Eusébio</strong>, a cidade destaque em
+            <strong>qualidade de vida</strong>
+          </div>
+        </div>
+        <div class="badge-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+            />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Properties Catalog Section -->
+    <section class="properties-catalog">
+      <div class="catalog-container">
+        <div class="catalog-header">
+          <p class="catalog-subtitle">
+            Casas, apartamentos e loteamentos selecionados nos melhores pontos
+            de Eusébio
+          </p>
+        </div>
+
+        <!-- Lançamentos -->
+        <div class="category-section" id="lancamentos">
+          <h2 class="category-title">Lançamentos</h2>
+          <p class="category-description">
+            Os lançamentos são imóveis novos à espera de proprietários com bom
+            gosto e olhar para o futuro. Escolha um imóvel novo e dê um novo
+            rumo à sua vida!
+          </p>
+
+          <div class="properties-grid">
+            <div class="property-card">
+              <div class="property-image">
+                <img src="mansaoo/genesis.jpeg" alt="Genesis - Ágora" />
+                <span class="property-badge">Novo</span>
+              </div>
+              <div class="property-info">
+                <h3 class="property-name">Genesis - Ágora</h3>
+                <div class="property-details">
+                  <span class="detail-item">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                    </svg>
+                    150 m²
+                  </span>
+                  <span class="detail-item">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                      />
+                    </svg>
+                    3 Quartos
+                  </span>
+                  <span class="detail-item">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="2" y="7" width="20" height="14" rx="2" />
+                      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                    </svg>
+                    2 vagas
+                  </span>
+                </div>
+                <button class="btn-property">R$429.000</button>
+              </div>
+            </div>
+
+            <div class="property-card">
+              <div class="property-image">
+                <img src="mansaoo/rooftop.png" alt="ROOFTOP - Hub Engenheiro" />
+                <span class="property-badge">Novo</span>
+              </div>
+              <div class="property-info">
+                <h3 class="property-name">ROOFTOP - Hub Engenheiro</h3>
+                <div class="property-details">
+                  <span class="detail-item">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                    </svg>
+                    189,70m²
+                  </span>
+                  <span class="detail-item">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                      />
+                    </svg>
+                    3 quartos
+                  </span>
+                  <span class="detail-item">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="2" y="7" width="20" height="14" rx="2" />
+                      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                    </svg>
+                    2 vagas
+                  </span>
+                </div>
+                <button class="btn-property">R$769.000</button>
+              </div>
+            </div>
+
+            <div class="property-card">
+              <div class="property-image">
+                <img src="mansaoo/mahal.png" alt="MAHAL - Quatoor" />
+                <span class="property-badge">Novo</span>
+              </div>
+              <div class="property-info">
+                <h3 class="property-name">MAHAL - Quatoor</h3>
+                <div class="property-details">
+                  <span class="detail-item">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                    </svg>
+                    204,75 m²
+                  </span>
+                  <span class="detail-item">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                      />
+                    </svg>
+                    3 Quartos
+                  </span>
+                  <span class="detail-item">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="2" y="7" width="20" height="14" rx="2" />
+                      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                    </svg>
+                    2 vagas
+                  </span>
+                </div>
+                <button class="btn-property">R$709.900</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Loteamentos -->
+        <div class="category-section" id="loteamentos">
+          <h2 class="category-title">Loteamentos</h2>
+          <p class="category-description">
+            Escolha seu terreno em Eusébio, um dos melhores municípios do Ceará,
+            com excelente infraestrutura.
+          </p>
+
+          <div class="properties-grid">
+            <div class="property-card">
+              <div class="property-image">
+                <img src="lotes/jardinsdolago.png" alt="Jardins do Lago Meu" />
+                <span class="property-badge">Loteamento</span>
+              </div>
+              <div class="property-info">
+                <h3 class="property-name">Jardins do Lago Meu</h3>
+                <div class="property-details">
+                  <span class="detail-item">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                    </svg>
+                    304,67 m²
+                  </span>
+                </div>
+                <button class="btn-property">R$230.000</button>
+              </div>
+            </div>
+
+            <div class="property-card">
+              <div class="property-image">
+                <img
+                  src="lotes/moradasdoeusebio.jpg"
+                  alt="Moradas do Eusébio"
+                />
+              </div>
+              <div class="property-info">
+                <h3 class="property-name">Moradas do Eusébio</h3>
+                <div class="property-details">
+                  <span class="detail-item">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                    </svg>
+                    200 m²
+                  </span>
+                </div>
+                <button class="btn-property">R$196.000</button>
+              </div>
+            </div>
+
+            <div class="property-card">
+              <div class="property-image">
+                <img src="lotes/bsboatnic.jpg" alt="BS Botanic" />
+              </div>
+              <div class="property-info">
+                <h3 class="property-name">BS Botanic</h3>
+                <div class="property-details">
+                  <span class="detail-item">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                    </svg>
+                    300 m²
+                  </span>
+                </div>
+                <button class="btn-property">R$435.000</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Casas -->
+        <div class="category-section" id="casas">
+          <h2 class="category-title">Casas</h2>
+          <p class="category-description">
+            Casa é sinônimo de lar. Encontre aqui o imóvel perfeito para
+            construir sua história.
+          </p>
+
+          <div class="properties-grid">
+            <div class="property-card">
+              <div class="property-image">
+                <img src="casas/casasolta.jpg" alt="Casa Solta" />
+              </div>
+              <div class="property-info">
+                <h3 class="property-name">Casa Solta</h3>
+                <div class="property-details">
+                  <span class="detail-item">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                    </svg>
+                    198 m²
+                  </span>
+                  <span class="detail-item">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                      />
+                    </svg>
+                    3 quartos
+                  </span>
+                  <span class="detail-item">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="2" y="7" width="20" height="14" rx="2" />
+                      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                    </svg>
+                    2 vagas
+                  </span>
+                </div>
+                <button class="btn-property">R$415.000</button>
+              </div>
+            </div>
+
+            <div class="property-card">
+              <div class="property-image">
+                <img
+                  src="casas/casaemcondominio.jpg"
+                  alt="Casa em Condomínio Fechado"
+                />
+              </div>
+              <div class="property-info">
+                <h3 class="property-name">Casa em Condomínio Fechado</h3>
+                <div class="property-details">
+                  <span class="detail-item">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                    </svg>
+                    347,40 m²
+                  </span>
+                  <span class="detail-item">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                      />
+                    </svg>
+                    4 quartos
+                  </span>
+                  <span class="detail-item">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="2" y="7" width="20" height="14" rx="2" />
+                      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                    </svg>
+                    2 vagas
+                  </span>
+                </div>
+                <button class="btn-property">R$899.000</button>
+              </div>
+            </div>
+
+            <div class="property-card">
+              <div class="property-image">
+                <img src="casas/casasolta2.jpg" alt="Casa Solta" />
+              </div>
+              <div class="property-info">
+                <h3 class="property-name">Casa Solta</h3>
+                <div class="property-details">
+                  <span class="detail-item">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                    </svg>
+                    156 m²
+                  </span>
+                  <span class="detail-item">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                      />
+                    </svg>
+                    3 quartos
+                  </span>
+                  <span class="detail-item">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="2" y="7" width="20" height="14" rx="2" />
+                      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                    </svg>
+                    2 vagas
+                  </span>
+                </div>
+                <button class="btn-property">SAIBA MAIS</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Apartamentos -->
+        <div class="category-section" id="apartamentos">
+          <h2 class="category-title">Apartamentos</h2>
+          <p class="category-description">
+            Conforto, segurança e comodidade em um só lugar. Os apartamentos são
+            ideais para quem busca praticidade.
+          </p>
+
+          <div class="properties-grid">
+            <div class="property-card">
+              <div class="property-image">
+                <img
+                  src="apartamentos/barcelonaresidence.jpg"
+                  alt="Barcelona Residence"
+                />
+              </div>
+              <div class="property-info">
+                <h3 class="property-name">Barcelona Residence</h3>
+                <div class="property-details">
+                  <span class="detail-item">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                    </svg>
+                    83,65 m²
+                  </span>
+                  <span class="detail-item">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                      />
+                    </svg>
+                    3 quartos
+                  </span>
+                  <span class="detail-item">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="2" y="7" width="20" height="14" rx="2" />
+                      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                    </svg>
+                    2 vagas
+                  </span>
+                </div>
+                <button class="btn-property">R$620.000</button>
+              </div>
+            </div>
+
+            <div class="property-card">
+              <div class="property-image">
+                <img
+                  src="apartamentos/madriresidence.png"
+                  alt="Madri Residence"
+                />
+              </div>
+              <div class="property-info">
+                <h3 class="property-name">Madri Residence</h3>
+                <div class="property-details">
+                  <span class="detail-item">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                    </svg>
+                    77+ m²
+                  </span>
+                  <span class="detail-item">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                      />
+                    </svg>
+                    3 quartos
+                  </span>
+                  <span class="detail-item">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="2" y="7" width="20" height="14" rx="2" />
+                      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                    </svg>
+                    2 vagas
+                  </span>
+                </div>
+                <button class="btn-property">R$599.000</button>
+              </div>
+            </div>
+
+            <div class="property-card">
+              <div class="property-image">
+                <img
+                  src="apartamentos/jacaranda.jpg"
+                  alt="Condomínio Jacarandá"
+                />
+              </div>
+              <div class="property-info">
+                <h3 class="property-name">Condomínio Jacarandá</h3>
+                <div class="property-details">
+                  <span class="detail-item">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                    </svg>
+                    75+ m²
+                  </span>
+                  <span class="detail-item">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                      />
+                    </svg>
+                    3 quartos
+                  </span>
+                  <span class="detail-item">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="2" y="7" width="20" height="14" rx="2" />
+                      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                    </svg>
+                    2 vagas
+                  </span>
+                </div>
+                <button class="btn-property">R$100.000</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog-cta">
+          <button class="btn-cta-red">SAIBA MAIS</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Live in Eusébio Section -->
+    <section class="why-eusebio" id="quem-somos">
+      <div class="why-container">
+        <div class="why-content">
+          <div class="why-left">
+            <h2 class="why-title">
+              Por que morar no<br /><span class="highlight-blue">Eusébio?</span>
+            </h2>
+
+            <div class="why-list">
+              <div class="why-item">
+                <div class="why-icon">✓</div>
+                <div class="why-text">
+                  <strong>Qualidade de vida:</strong> clima agradável, ar puro e
+                  segurança.
+                </div>
+              </div>
+
+              <div class="why-item">
+                <div class="why-icon">✓</div>
+                <div class="why-text">
+                  <strong>Acesso fácil:</strong> vias principais e transporte
+                  público.
+                </div>
+              </div>
+
+              <div class="why-item">
+                <div class="why-icon">✓</div>
+                <div class="why-text">
+                  <strong>Infraestrutura completa:</strong> escolas, hospitais e
+                  comércio local.
+                </div>
+              </div>
+
+              <div class="why-item">
+                <div class="why-icon">✓</div>
+                <div class="why-text">
+                  <strong>Valorização constante:</strong> investimento rentável
+                  e demanda crescente.
+                </div>
+              </div>
+            </div>
+
+            <button class="btn-cta-red">ENTRE EM CONTATO</button>
+          </div>
+
+          <div class="why-right">
+            <div class="photo-grid">
+              <div class="photo-item">
+                <img src="familia/familia.jpg" alt="Família feliz" />
+              </div>
+              <div class="photo-item">
+                <img src="familia/familia1.jpg" alt="Área verde" />
+              </div>
+              <div class="photo-item">
+                <img src="familia/familia2.png" alt="Família na natureza" />
+              </div>
+              <div class="photo-item">
+                <img src="familia/familia3.jpg" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sell or Rent Section -->
+    <section class="sell-rent-section">
+      <div class="sell-container">
+        <h2 class="sell-title">
+          Tem um imóvel para vender ou<br />alugar no
+          <span class="highlight-blue">Eusébio?</span>
+        </h2>
+        <p class="sell-subtitle">
+          Nós cuidamos de <strong>tudo</strong> com segurança, transparência e
+          valorização do seu patrimônio.
+        </p>
+
+        <div class="process-grid">
+          <div class="process-card">
+            <div class="process-icon">
+              <svg
+                width="40"
+                height="40"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="white"
+                stroke-width="2"
+              >
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg>
+            </div>
+            <h3 class="process-title">Avaliação gratuita e precisa</h3>
+            <p class="process-text">
+              Determinamos o valor justo do seu imóvel com base no mercado.
+            </p>
+          </div>
+
+          <div class="process-card">
+            <div class="process-icon">
+              <svg
+                width="40"
+                height="40"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="white"
+                stroke-width="2"
+              >
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+                <line x1="12" y1="17" x2="12" y2="21" />
+              </svg>
+            </div>
+            <h3 class="process-title">Divulgação estratégica</h3>
+            <p class="process-text">
+              Anúncios nos principais portais e redes sociais para alcançar mais
+              clientes.
+            </p>
+          </div>
+
+          <div class="process-card">
+            <div class="process-icon">
+              <svg
+                width="40"
+                height="40"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="white"
+                stroke-width="2"
+              >
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <h3 class="process-title">Atendimento personalizado</h3>
+            <p class="process-text">
+              Nosso time cuida de visitas, negociações e documentação.
+            </p>
+          </div>
+
+          <div class="process-card">
+            <div class="process-icon">
+              <svg
+                width="40"
+                height="40"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="white"
+                stroke-width="2"
+              >
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </div>
+            <h3 class="process-title">Negociação rápida e segura</h3>
+            <p class="process-text">
+              Intermediamos todo o processo até a conclusão do negócio.
+            </p>
+          </div>
+        </div>
+
+        <div class="sell-cta">
+          <button class="btn-cta-red">ENTRE EM CONTATO</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Differentials Section -->
+    <section class="differentials-section">
+      <div class="differentials-container">
+        <h2 class="differentials-title">
+          Diferenciais da<br /><span class="highlight-white"
+            >RE/MAX Seu Imóvel</span
+          >
+        </h2>
+
+        <div class="differentials-grid">
+          <div class="differential-card">
+            <h3 class="differential-title">Atendimento e<br />experiência</h3>
+          </div>
+
+          <div class="differential-card">
+            <h3 class="differential-title">
+              Corretores<br />especializados em<br />Eusébio
+            </h3>
+          </div>
+
+          <div class="differential-card">
+            <h3 class="differential-title">
+              Divulgação<br />profissional em<br />todos os canais
+            </h3>
+          </div>
+
+          <div class="differential-card">
+            <h3 class="differential-title">
+              Negociação ética<br />e acompanhamento<br />jurídico
+            </h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-left">
+          <h3 class="footer-title">RE/MAX Seu Imóvel</h3>
+          <p class="footer-text">
+            Encontre seu futuro imóvel em Eusébio com os melhores corretores de
+            imóveis, especialistas nesta cidade e na sua realidade.
+          </p>
+          <p class="footer-text">
+            Nossa equipe conhece cada canto de Eusébio e está pronta para te
+            ajudar a realizar o sonho da casa própria.
+          </p>
+          <p class="footer-contact">
+            <strong>Não encontrou o imóvel ideal?</strong> Entre em contato e
+            vamos encontrar juntos!
+          </p>
+
+          <div class="footer-logo">
+            <img src="logo/logo.png" alt="RE/MAX Seu Imóvel" />
+            <p class="footer-logo-text">CADA ESCRITÓRIO É INDEPENDENTE</p>
+          </div>
+
+          <div class="footer-social">
+            <a href="#" class="social-icon" aria-label="Instagram">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                />
+              </svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="WhatsApp">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-right">
+          <img
+            src="lidiane/lidianeeluis.jpg"
+            alt="Equipe RE/MAX"
+            class="footer-image"
+          />
+        </div>
+      </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a
+      href="https://wa.me/5599999999999"
+      target="_blank"
+      class="whatsapp-floating"
+    >
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+        alt="WhatsApp"
+      />
+    </a>
+
+    <script>
+      // Smooth scroll for navigation
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+
+      // Mobile menu toggle
+      const toggle = document.querySelector(".menu-toggle");
+      const nav = document.querySelector(".nav");
+
+      toggle.addEventListener("click", () => {
+        toggle.classList.toggle("active");
+        nav.classList.toggle("active");
+      });
+
+      // Contact button functionality
+      const contactButtons = document.querySelectorAll(
+        ".btn-contact-header, .btn-hero, .btn-cta-red"
+      );
+      contactButtons.forEach((btn) => {
+        btn.addEventListener("click", function () {
+          window.open(
+            "https://wa.me/5599999999999?text=Olá! Tenho interesse em conhecer os imóveis no Eusébio.",
+            "_blank"
+          );
+        });
+      });
+
+      // WhatsApp badge click
+      const floatingBadge = document.querySelector(".floating-badge");
+      if (floatingBadge) {
+        floatingBadge.addEventListener("click", function () {
+          window.open(
+            "https://wa.me/5599999999999?text=Olá! Tenho interesse em conhecer os imóveis no Eusébio.",
+            "_blank"
+          );
+        });
+      }
+    </script>
+  </body>
+</html>
